@@ -10,10 +10,11 @@
 *.tsbuildinfo
 next-env.d.ts
 
-# ambiente
+# ambiente (segredos nunca são versionados)
 .env
-.env.local
-.env.*.local
+.env.*
+# o modelo de configuração é versionado como referência, sem valores
+!.env.example
 
 # modo local (dados e evidências de desenvolvimento)
 /.local/
