@@ -87,28 +87,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: rgb(var(--color-bran
   .card, .card-flat { box-shadow: none; }
 }
 
-/* Navegação lateral sincronizada com os tokens de cor. */
-.app-sidebar {
-  background: var(--sidebar-background);
-  color: #ffffff;
-  border-color: var(--sidebar-hover);
-}
-.app-sidebar .sidebar-nav-link { color: #ffffff; }
-.app-sidebar .sidebar-nav-link:hover { background: var(--sidebar-hover); }
-.app-sidebar .sidebar-nav-active,
-.app-sidebar .sidebar-nav-active:hover { background: var(--sidebar-selected); }
-.app-sidebar .sidebar-profile { background: var(--sidebar-hover); }
-.app-sidebar .sidebar-profile [aria-hidden="true"] {
-  background: #ffffff;
-  color: var(--sidebar-selected);
-}
-.app-sidebar .sidebar-exit:hover,
-.app-sidebar .sidebar-close:hover { background: var(--sidebar-hover); }
-.app-sidebar :focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
-
 /* Microinterações: feedback sem alterar o tamanho ou o fluxo dos elementos. */
 button, a, .badge {
   transition-property: background-color, border-color, color, box-shadow, opacity;
@@ -196,18 +174,11 @@ label:has(input[type="checkbox"]), label:has(input[type="radio"]) { min-height: 
   .app-sidebar .sidebar-nav-link:hover { transform: none; }
 }
 
-/* White expandable sidebar with action-colored navigation. */
-.app-sidebar { color: var(--action-primary); border-color: rgb(var(--color-border)); }
-.app-sidebar .text-white, .app-sidebar .sidebar-nav-link, .app-sidebar .sidebar-group-title, .app-sidebar .sidebar-exit, .app-sidebar .sidebar-toggle { color: var(--action-primary); }
-.app-sidebar .sidebar-nav-active { color: var(--action-shade-20); box-shadow: none; }
+/* Estrutura do menu: grupos, conta e demonstração. Cores na seção final. */
 .app-sidebar .sidebar-groups { margin: 0 12px 12px; padding: 0; border: 0; background: transparent; border-radius: 0; }
-.app-sidebar .sidebar-group + .sidebar-group { margin-top: 16px; padding-top: 12px; border-color: rgb(var(--color-border)); }
+.app-sidebar .sidebar-group + .sidebar-group { margin-top: 16px; padding-top: 12px; }
 .app-sidebar .sidebar-group-title { opacity: 1; font-size: 11px; }
 .app-sidebar .sidebar-account { border: 0; border-top: 1px solid rgb(var(--color-border)); border-radius: 0; background: transparent; padding: 12px 0 0; }
-.app-sidebar .sidebar-demo { border-color: var(--action-tint-70); }
-.app-sidebar .sidebar-profile [aria-hidden="true"] { background: var(--action-tint-90); color: var(--action-shade-20); }
-.app-sidebar .sidebar-toggle:hover { background: var(--sidebar-hover); }
-.app-sidebar :focus-visible { outline-color: var(--action-primary); }
 .sidebar-logo a { background: var(--action-primary); -webkit-mask: url('/brand/logo-dd-white.png') center / contain no-repeat; mask: url('/brand/logo-dd-white.png') center / contain no-repeat; }
 .sidebar-logo img { opacity: 0; }
 @media (min-width: 1024px) {
@@ -224,84 +195,16 @@ label:has(input[type="checkbox"]), label:has(input[type="radio"]) { min-height: 
   .app-layout[data-menu-collapsed="true"] .desktop-sidebar .sidebar-profile { justify-content: center; padding-left: 0; padding-right: 0; }
 }
 
-/* Frosted white navigation; only the surface is translucent. */
-.app-sidebar {
-  background: #ffffff;
-  border-color: rgb(205 70 100 / .10);
-  box-shadow: 4px 0 20px rgb(23 23 23 / .035);
-}
-@supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
-  .app-sidebar {
-    background: rgb(255 255 255 / .78);
-    -webkit-backdrop-filter: blur(20px) saturate(120%);
-    backdrop-filter: blur(20px) saturate(120%);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .app-sidebar { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
-
-/* Teal + Paper Hearts palette evaluation. */
-.app-sidebar { color: var(--navigation-text); border-color: rgb(5 145 140 / .12); }
-.app-sidebar .text-white, .app-sidebar .sidebar-nav-link, .app-sidebar .sidebar-group-title,
-.app-sidebar .sidebar-exit, .app-sidebar .sidebar-toggle { color: var(--navigation-text); }
-.app-sidebar .sidebar-nav-link > svg, .app-sidebar .sidebar-toggle > svg, .app-sidebar .sidebar-exit > svg { color: var(--navigation-primary); }
-.app-sidebar .sidebar-nav-active { color: var(--navigation-selected); }
-.app-sidebar .sidebar-nav-active > svg { color: var(--navigation-selected); }
-.app-sidebar .sidebar-profile [aria-hidden="true"] { background: #e0f2f1; color: var(--navigation-selected); }
-.app-sidebar .sidebar-demo { border-color: rgb(5 145 140 / .25); }
-.app-sidebar :focus-visible { outline-color: var(--navigation-text); }
 .sidebar-logo a { background: var(--navigation-primary); }
 
-/* Inverted palette preview: petroleum surface, white text, rose icons. */
-.app-sidebar {
-  background: #05918c;
-  color: #ffffff;
-  border-color: rgb(255 255 255 / .18);
-}
-.app-sidebar .text-white, .app-sidebar .sidebar-nav-link, .app-sidebar .sidebar-group-title,
-.app-sidebar .sidebar-exit, .app-sidebar .sidebar-toggle, .app-sidebar .sidebar-nav-active { color: #ffffff; }
-.app-sidebar .sidebar-nav-link:hover, .app-sidebar .sidebar-toggle:hover,
-.app-sidebar .sidebar-profile:hover, .app-sidebar .sidebar-exit:hover { background: rgb(0 0 0 / .10); }
-.app-sidebar .sidebar-nav-active, .app-sidebar .sidebar-nav-active:hover { background: rgb(0 0 0 / .18); }
-.app-sidebar .sidebar-nav-link > svg, .app-sidebar .sidebar-toggle > svg,
-.app-sidebar .sidebar-exit > svg, .app-sidebar .sidebar-close > svg {
-  color: #cd4664;
-  background: #ffffff;
-  border-radius: 6px;
-  padding: 3px;
-  box-sizing: content-box;
-  flex-shrink: 0;
-}
-.app-sidebar .sidebar-group + .sidebar-group, .app-sidebar .sidebar-account,
-.app-sidebar .sidebar-demo { border-color: rgb(255 255 255 / .25); }
-.app-sidebar .sidebar-profile [aria-hidden="true"] { background: #ffffff; color: #06736f; }
-.app-sidebar :focus-visible { outline-color: #ffffff; }
 .sidebar-logo a { background: #ffffff; }
 
-/* Requested 20% surface opacity; labels and controls remain opaque. */
-.app-sidebar {
-  background: rgb(5 145 140 / .20);
-  -webkit-backdrop-filter: blur(20px) saturate(120%);
-  backdrop-filter: blur(20px) saturate(120%);
-}
-.app-sidebar .sidebar-nav-link > svg, .app-sidebar .sidebar-toggle > svg,
-.app-sidebar .sidebar-exit > svg, .app-sidebar .sidebar-close > svg {
-  color: #ffffff;
-  background: transparent;
-  padding: 0;
-  box-sizing: border-box;
-  border-radius: 0;
-}
-@media (prefers-reduced-transparency: reduce) {
-  .app-sidebar { background: #05918c; -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
-
-/* Neutral white sidebar with near-black labels and icons. */
+/* Menu lateral: superfície branca e textos escuros (valores finais). */
 .app-sidebar {
   background: #ffffff;
   color: #171717;
   border-color: #eeeeee;
+  box-shadow: 4px 0 20px rgb(23 23 23 / .035);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -309,7 +212,14 @@ label:has(input[type="checkbox"]), label:has(input[type="radio"]) { min-height: 
 .app-sidebar .sidebar-exit, .app-sidebar .sidebar-toggle,
 .app-sidebar .sidebar-nav-active, .app-sidebar .sidebar-close { color: #171717; }
 .app-sidebar .sidebar-nav-link > svg, .app-sidebar .sidebar-toggle > svg,
-.app-sidebar .sidebar-exit > svg, .app-sidebar .sidebar-close > svg { color: #171717; }
+.app-sidebar .sidebar-exit > svg, .app-sidebar .sidebar-close > svg {
+  color: #171717;
+  background: transparent;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+  flex-shrink: 0;
+}
 .app-sidebar .sidebar-nav-link:hover, .app-sidebar .sidebar-toggle:hover,
 .app-sidebar .sidebar-profile:hover, .app-sidebar .sidebar-exit:hover,
 .app-sidebar .sidebar-close:hover { background: var(--sidebar-hover); }
@@ -318,7 +228,7 @@ label:has(input[type="checkbox"]), label:has(input[type="radio"]) { min-height: 
 .app-sidebar .sidebar-group + .sidebar-group, .app-sidebar .sidebar-account,
 .app-sidebar .sidebar-demo { border-color: #eeeeee; }
 .app-sidebar .sidebar-profile [aria-hidden="true"] { background: #f5f5f5; color: #171717; }
-.app-sidebar :focus-visible { outline-color: #171717; }
+.app-sidebar :focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
 .sidebar-logo a { background: #171717; }
 
 /* Icon motion is scoped to content and auth, never sidebar navigation. */
