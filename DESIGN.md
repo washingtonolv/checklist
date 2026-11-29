@@ -346,7 +346,7 @@ Cada estado tem cor de texto, cor de fundo e borda de 20 % da cor de texto. Semp
 ### Menu lateral
 
 - Classe `.app-sidebar` com cores de `sidebar-*`. Item ativo com `sidebar-selected`.
-- Ver os pontos de atenção sobre o contraste do texto do menu.
+- Na tela real, o menu tem fundo branco e textos escuros. Ver o ponto 3 em "Pontos de atenção" sobre a classe `.app-sidebar`.
 
 ## Padrões de uso
 
@@ -368,7 +368,7 @@ Problemas encontrados ao documentar. Corrigir antes de tratar este documento com
 
 1. **Valor de cor desatualizado.** A versão anterior deste arquivo dizia que `--color-brand` era `137 23 69` (`#891745`). O valor real é `205 70 100` (`#CD4664`).
 2. **Formatos misturados.** Parte das cores está em trio RGB e parte em hexadecimal (`--navigation-primary`, `--sidebar-*`). Isso impede transparências do Tailwind nos tokens em hexadecimal.
-3. **Texto do menu.** `.app-sidebar` usa `color: #ffffff` e fundo `--sidebar-background` (`#FFFFFF` no modo claro). Se for isso mesmo, o texto ficaria invisível no modo claro. Conferir no navegador antes de corrigir.
+3. **Classe `.app-sidebar` sem uso visível.** No painel real, o menu lateral aparece com fundo branco e textos escuros, então não há problema de contraste na tela. A classe `.app-sidebar` em `globals.css` define texto branco, que não se aplica ao menu atual. Ou remover a classe, ou aplicá-la de forma consciente.
 4. **Nomes duplicados no Tailwind.** `brand` e `pink` têm o mesmo valor, e `turquesa` e `institucional.turquesa` também. Escolher um nome para cada cor.
 5. **`.btn-ghost` e `.btn-secondary` são iguais.** Podem virar um só.
 6. **Tokens sem uso.** `--shadow-card-hover` e `--focus-ring` existem, mas nenhuma classe aplica.
